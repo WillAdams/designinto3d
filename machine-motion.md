@@ -205,7 +205,7 @@ The Edit User Macros button allows one to create or modify User Macros/Quick Act
 
 Quick Actions are made up of G-code, but only that which Grbl supports, plus those commands which Carbide Motion interprets. Not that there are no loops, variables, or other programming niceties.
 
-N.B., the "Create from current zero" button — this may be used to create a Quick Action to restore the current zero as described in:
+N.B., the "Create from current zero" button — this may be used to create a Quick Action to restore the current zero as described in:&#x20;
 
 [https://www.youtube.com/watch?v=QI-TZltM2HY](https://www.youtube.com/watch?v=QI-TZltM2HY)&#x20;
 
@@ -225,7 +225,7 @@ The accessories which may be attached to a machine include:
 
 * BitSetter --- allows measuring tools for tool changes [https://my.carbide3d.com/pdf/bitsetter-v2.pdf](https://my.carbide3d.com/pdf/bitsetter-v2.pdf) (standard on the Nomad and Pro models)
 * BitRunner --- affords on/off of a trim router used as a spindle [https://my.carbide3d.com/manuals/bitrunner-v2](https://my.carbide3d.com/manuals/bitrunner-v2) and is enabled or disabled using the setup wizard (see below)
-* VFD spindle
+* VFD spindle — in addition to on/off affords speed control, as well as greater torque and more runout and the ability to use tooling and metrology gear with larger shank diameters
 * BitZero --- allows probing so as to set the origin relative to rectangular stock [https://my.carbide3d.com/manuals/shapeoko-bitzero-v2](https://my.carbide3d.com/manuals/shapeoko-bitzero-v2) which type is connected is selected in the Probing window as noted above
 
 Note that only the BitSetter may be enabled/disabled. The BitRunner/VFD are configured in the Setup Wizard, while the BitZero type is selected in the Probe window.
