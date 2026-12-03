@@ -62,11 +62,15 @@ It is also possible to import 3D models (STLs) or pixel images as textures/heigh
 
 Note that beginning in build 856 it became possible to project Engraving Toolpaths onto the 3D model.
 
+## Flat
+
 Adding flat shapes is quite straight-forward:
 
 ![](<.gitbook/assets/image (76).png>)
 
 ![](<.gitbook/assets/image (232).png>)
+
+## Angle
 
 Adding at an angle will attempt to angle the geometry up towards the specified height at the requested angle, modified by how the height is treated:
 
@@ -77,6 +81,8 @@ Adding at an angle will attempt to angle the geometry up towards the specified h
 While subtraction simply reverses things:
 
 ![](<.gitbook/assets/image (48).png>)
+
+## Round
 
 ![](<.gitbook/assets/image (19).png>)
 
@@ -122,9 +128,13 @@ Further, it is possible for successive toolpaths to interact with the 3D model a
 
 and for an overview of this new feature see: [https://community.carbide3d.com/t/create-856-posted-to-beta/106220/13](https://community.carbide3d.com/t/create-856-posted-to-beta/106220/13)
 
+## Angled
+
 For the new Angled modeling feature see: [https://community.carbide3d.com/t/create-856-posted-to-beta/106220/79](https://community.carbide3d.com/t/create-856-posted-to-beta/106220/79)
 
-The new Cylinder model:
+## Cylinder
+
+The new Cylinder modeling:
 
 <figure><img src=".gitbook/assets/image (407).png" alt=""><figcaption></figcaption></figure>
 
@@ -134,7 +144,35 @@ allows one to model shapes which in previous versions would have been quite diff
 
 <figure><img src=".gitbook/assets/image (410).png" alt=""><figcaption></figcaption></figure>
 
+## Export PNG
 
+This appears under the File menu:
+
+<figure><img src=".gitbook/assets/image (435).png" alt=""><figcaption></figcaption></figure>
+
+and affords the option of exporting the 3D model as a height/depth map where light/dark are mapped one to the other.
+
+## Create outline vector
+
+Early on, the afore-mentioned feature was used to allow creating outlines of elements at various heights by exporting the depth map, then re-importing it as a traced pixel image and adjusting the threshold so as to pick a specific feature height. Since then, this has been directly integrated into the application as a feature under the right-click menu for a given 3D component:
+
+<figure><img src=".gitbook/assets/image (436).png" alt=""><figcaption></figcaption></figure>
+
+It affords a dialog where one can set a threshold height:
+
+<figure><img src=".gitbook/assets/image (437).png" alt=""><figcaption></figcaption></figure>
+
+which allows one to use the Status Bar to determine the height of the model underneath the cursor, e.g., 10mm when at the center of the right-most circle:
+
+<figure><img src=".gitbook/assets/image (438).png" alt=""><figcaption></figcaption></figure>
+
+tracing at a height where that feature exists:
+
+<figure><img src=".gitbook/assets/image (439).png" alt=""><figcaption></figcaption></figure>
+
+then instantiates that outline:
+
+<figure><img src=".gitbook/assets/image (440).png" alt=""><figcaption></figcaption></figure>
 
 For additional tutorials see:
 
