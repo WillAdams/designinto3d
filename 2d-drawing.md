@@ -185,6 +185,10 @@ Text objects are limited to a single line of text in Carbide Create, and one may
 
 When initially selected, a text object will not bring up the properties of the Text tool. It is necessary to either select the Text tool to access these properties, or to double-click on the text object.
 
+Note that in Build 884 it became possible to edit the font list and to hide fonts:
+
+<figure><img src=".gitbook/assets/image (441).png" alt=""><figcaption></figcaption></figure>
+
 It is also possible to convert text to curves using the button, "Convert to Curves" — once converted to curves, the underlying geometry may be manipulated. See: [https://carbide3d.com/blog/merging-script-fonts-in-carbide-create/](https://carbide3d.com/blog/merging-script-fonts-in-carbide-create/)
 
 Another option is to set the text on an arc, rather than all in a straight line. When doing so, alignment may be used to control where on the arc the text will appear:
@@ -219,7 +223,7 @@ There are multiple ways to select objects:
 
 * click to select — this will select a single object
 * shift click to add (or remove) an object from the current selection
-* click-drag — this will make a selection of the objects within the drag-rectangle — note that there are two directions to drag, and they are meaningful: down is selective and will only include objects completely within the drag-rectangle, while up is promiscuous and will include any object partially are wholly within the drag-rectangle
+* click-drag — this will make a selection of the objects within the drag-rectangle — note that there are two directions to drag, and they are meaningful: down is selective and will only include objects completely within the drag-rectangle, while up is promiscuous and will include any object partially or wholly within the drag-rectangle
 * menu entries to select object according to certain criteria such as Edit | Select All which will select all objects
 
 Note that when selecting there are certain special points which may be used for selection or snapping, and which will afford useful options for precision movement and placement:
