@@ -309,7 +309,7 @@ Note that in Build 847 the Offset operation gained the ability to delete origina
 * Delete Original — only the new offset geometry will be left after clicking Apply
 * Process Separately — note that checking this box will remove the consideration of the inside/outside relationship, so that the side to which the operation is done will be consistent for all elements
 * Output Bezier — rather than a Polyline, a Curve object will be returned
-* Square Corners — when offsetting to the outside, rather than the default rounding, square or sharp corners will be preserved/returned (alternately, either draw the design at the largest possible size and inset only, or export to an SVG, do the offsetting operation in a third-party tool such as Inkscape, and then reimport, or, redraw the geometry)
+* Square Corners — when offsetting to the outside, rather than the default rounding, square or sharp corners will be preserved/returned
 
 ### Boolean Operations
 
@@ -319,9 +319,9 @@ Booleans allow for the modification of geometry using existing geometry. Named f
 
 Depending on the selection, Carbide Create affords the following Boolean operations:
 
-* **Union** ― the current selection (two or more objects) will be added together, creating a new object which is the outermost perimeter of the selection
+* **Union** ― the current selection (two or more objects) will be added together, creating a new object which is the outermost perimeter of the selection. Note that there are additional representations of this operation described as "Weld" and "Smart Weld" which handle multiple objects slightly differently — use the preview to determine which arrives at the desired goal — if none do, consider using Region Builder, or for greatest control Trim Vectors and the Join Vectors operation (see below)&#x20;
 * **Intersection** ― only available when two objects are selected, the new object will be that area included within both objects
-* **Subtraction** ― the key object (indicated by a dashed highlight) will be removed from each of the other object(s) in the selection
+* **Subtraction** ― the key object (indicated by a dashed highlight) will be removed from each of the other object(s) in the selection in the default version. Note that there are two icons for this to toggle the Key object as described below.&#x20;
 
 Note that in most programs, the selection is modified, so if the original geometry will be needed after, it may be necessary that the objects be duplicated in alignment with the originals (but see the checkbox option below).&#x20;
 
