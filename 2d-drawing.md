@@ -819,6 +819,7 @@ For further information on Carbide Create please see:
 
 Carbide Create has been the subject of a number of Carbide 3D blog posts which together with various posts about beta versions on the Carbide 3D Community Forums capture the history of its development:
 
+* [https://carbide3d.com/blog/carbide-create-876/](https://carbide3d.com/blog/carbide-create-876/)
 * [https://carbide3d.com/blog/carbide-create-node-editing/](https://carbide3d.com/blog/carbide-create-node-editing/)
 * [https://carbide3d.com/blog/create-v8/](https://carbide3d.com/blog/create-v8/)
 * [https://carbide3d.com/blog/create-big-file-update/](https://carbide3d.com/blog/create-big-file-update/)
@@ -855,4 +856,4 @@ Extending all of these into 3 dimensions becomes more complex with each addition
 
 The Toolpaths pane of Carbide Create affords a number of options to realize 2D geometry as 3D elements cut away from the stock: [https://willadams.gitbook.io/design-into-3d/toolpaths](https://willadams.gitbook.io/design-into-3d/toolpaths) and the Pro mode adds even more: [https://willadams.gitbook.io/design-into-3d/3d-modeling-from-2d-geometry](https://willadams.gitbook.io/design-into-3d/3d-modeling-from-2d-geometry)
 
-Up through arcs and regular curves, these are usually manageable, as is expressed in constructive solid geometry (CSG), and OpenSCAD (and its Blockly derivative BlockSCAD, or fork (Open)PythonSCAD [https://pythonscad.org/](https://pythonscad.org/)) is essentially a scripting front-end for this. Extending arbitrary curves into 3-dimensional space involves complex geometric calculations which are the domain of 3-dimensional modeling tools such as Blender or Dune 3D or FreeCAD and various commercial programs such as Alibre [https://www.alibre.com/](https://www.alibre.com/). Fortunately, the regular polygons and extruded shapes of CSG afford one a very wide array of design options.
+Up through arcs and regular curves, these are usually manageable, as is expressed in constructive solid geometry (CSG), and OpenSCAD (and its Blockly derivative BlockSCAD, or fork (Open)PythonSCAD [https://pythonscad.org/](https://pythonscad.org/)) is essentially a scripting front-end for this. Extending arbitrary curves into 3-dimensional space involves complex geometric calculations which are the domain of 3-dimensional modeling tools such as Blender or Dune 3D or FreeCAD and various commercial programs such as Alibre [https://www.alibre.com/](https://www.alibre.com/) or Moment of Inspiration 3D [https://moi3d.com/](https://moi3d.com/). Fortunately, the regular polygons and extruded shapes of CSG afford one a very wide array of design options.
