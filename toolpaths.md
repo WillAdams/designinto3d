@@ -11,7 +11,7 @@ Carbide Create affords a number of different toolpath options which provide for 
 * V-endmill
 * engravers
 
-Early versions of Carbide Create had limitations in terms of which endmill type could be assigned to which toolpath, but 629 added support for using V endmills with non-V-carving-specific toolpaths.
+Early versions of Carbide Create had limitations in terms of which endmill type could be assigned to which toolpath, but 629 added support for using V-endmills with non-V-carving-specific toolpaths.
 
 The following toolpaths are either for decorative use or for Carbide Create Pro only and so will not be considered at this time:
 
@@ -28,7 +28,7 @@ The following toolpaths which Carbide Create supports will be discussed here:
 * Contour
 * Pocket — a Pro feature affords the option of Pocket Type, either Offset (the default) or Raster (Pro only)
 * Drill
-* V-carve (Note that originally there were two different options, the normal which cut along the center and Advanced V-carve which cut along the perimeter, the former was eliminated, so “Advanced” was removed from the description)
+* V-carve (Note that originally there were two different options, the normal which cut along the center and later Advanced V-carve which cut along the perimeter, the former was eliminated, so “Advanced” was removed from the description)
 * Keyhole
 * Cutout (new in Build 843 and later)
 
@@ -47,9 +47,9 @@ Carbide Create v7 added the option of associating a Toolpath with the content of
 Toolpaths will in general allow specifying:
 
 * Tool with an "Edit..." button to allow tool selection
-* Contours with buttons for "Change Vectors" and "Select Current Vectors"
-* Starting Depth — this is the height relative to the top of the stock where the cut will be positioned/modeled, which allows for instance placing a V carving design at the bottom of a pocket
-* Max Depth — the depth to which the feature will be cut (for V carving, the greatest possible depth allowed, and if a given region exceeds that depth it will be left uncut or cleared using the Pocket Clearing option if enabled
+* Contours with buttons for "Change Vectors" and "Select Current Vectors" — note that it is possible to associate a toolpath with a Layer
+* Starting Depth — this is the height relative to the top of the stock where the cut will be positioned/modeled, which allows for instance placing a V-carving design at the bottom of a pocket
+* Max Depth — the depth to which the feature will be cut (for V-carving, the greatest possible depth allowed, and if a given region exceeds that depth it will be left uncut or cleared using the Pocket Clearing option if enabled
 * Name
 
 ## Contour
@@ -60,7 +60,7 @@ Contour toolpaths follow along one or more drawn element(s) of geometry, and wil
 * No Offset (directly along the path)
 * Outside / Right
 
-Where the toolpath will fall relative to the geometry will always be clear when viewed in the 3D preview, and the offsets will alter the geometry of features — given a 1" circle cut with a 1/4" square endmill the following dimensions will be realized:
+Where the toolpath will fall relative to the geometry will always be clear when viewed in the 3D preview, and the offsets will alter the geometry of features — given a 1" circle cut with a 1/4" square endmill the following dimensions will be realized (from left to right):
 
 ![Carbide Create | Contour Toolpath | Offsets](<.gitbook/assets/image (10).png>)
 
@@ -76,7 +76,7 @@ If cut with a ball-nosed endmill, a rounded groove may be achieved:
 
 ![](<.gitbook/assets/image (4).png>)
 
-One option for Contour Toolpaths is tabs. In Carbide Create v7 they may be added in the Design tab:
+One option for Contour Toolpaths is tabs. In Carbide Create v7 they may be added in the Design pane:
 
 <figure><img src=".gitbook/assets/image (385).png" alt=""><figcaption></figcaption></figure>
 
@@ -148,7 +148,7 @@ Toolpath options include all normal choices, and "Drill Type":
 
 * Full Depth — plunges to the full depth (only for thin stock or easily cut materials which clear chips easily)
 * Peck — the tool will cut to a given distance, partially retract, then plunge again
-* Peck w/ Full Retract — the tool will cut to a given distance, retract completely affording the best possibility of clearing chips, then plunge again
+* Peck w/ Full Retract — the tool will cut to a given distance, retract completely affording the best possibility of clearing chips (and possibly giving the tool a moment to cool, esp. if air blast is being used), then plunge again
 
 As noted above, square, ball-nosed, and V-endmills may be used, and will be correctly previewed in how they cut:
 
@@ -159,6 +159,8 @@ A notable use for a V-endmill when drilling is to chamfer a small hole, but this
 ## V-Carve
 
 V-carving toolpaths may be assigned to closed geometry, and as noted above, will cut along the perimeter (formerly termed Advanced V-carving), to either the depth required, or the max depth which is set. V-carving adds the option of pocket clearing to the depth set w/ a different endmill.
+
+It is notable for having essentially unlimited resolution, so will be able to cut very small details (if the material and tool combination allow for such cutting). For troubleshooting, see the YouTube video: [https://www.youtube.com/watch?v=35nj3g3h6Zc](https://www.youtube.com/watch?v=35nj3g3h6Zc\&t=81s)
 
 In v7 or earlier, if one limits the depth on a normal V-carve, one could achieve special effects such as changing a square:
 
@@ -181,7 +183,7 @@ The Cutout toolpath is an automation of the best practice of "offsetting geometr
 where&#x20;
 
 * Start Depth will specify the depth at which the initial cut begins
-* Breakthrough is specified in terms of a position relative to the bottom of the stock, so a positive value will cut that much deeper, ensuring that the cut exits fully at the bottom of the stock, while negative values will be subtracted from the Stock Thickness and leave that dimension as an uncut "onion skin"
+* Breakthrough is specified in terms of a position relative to the bottom of the stock, so a positive value will cut that much deeper, ensuring that the cut exits fully at the bottom of the stock, while negative values will be subtracted from the Stock Thickness and leave that dimension as an uncut "onion skin". In Build 885 and later there is a warning if this value exceeds certain thresholds.
 
 and affording the user the option of either allowing the program to Auto Select the Cutout type, or to force one of either:
 
@@ -242,6 +244,9 @@ Groups may be used to:
 * separate toolpaths for two-sided cutting
 * separate toolpaths for tiling --- note that Carbide Create Pro now has a specific feature for this:  [https://community.carbide3d.com/t/toolpath-tiling-in-carbide-create-pro/59334](https://community.carbide3d.com/t/toolpath-tiling-in-carbide-create-pro/59334)
 * separate toolpaths for individual parts
+* break up toolpaths into sessions allowing for long cuts to be planned out&#x20;
+
+or any other sort of organization which a user may find helpful.
 
 A further consideration is that layers may be used to associate the contents of a layer with a toolpath:
 
