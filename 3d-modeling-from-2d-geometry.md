@@ -6,7 +6,7 @@ description: 3D Modeling using Carbide Create Pro
 
 The optional Pro mode affords 3D modeling. The interface for this is quite straight-forward, but there are a number of options which quickly become combinatorially complex.
 
-First, one has to have geometry which can be used as the basis for a 3D model --- the 2D geometry will define the edges of what will be modeled:
+First, one has to have geometry which can be used as the basis for a 3D model — the 2D geometry will define the edges of what will be modeled:
 
 ![](<.gitbook/assets/image (36).png>)
 
@@ -43,7 +43,7 @@ The possible shapes which may be added are:
 * Flat
 * Cylinder
 
-When adding a shape the angle used for the model may be specified.
+When adding a shape the angle used for the modeling may be specified.
 
 Additionally the height may be limited, or not, or scaled to a specified dimension.
 
@@ -110,6 +110,28 @@ Similarly, one can subtract using the various modeling settings to arrive at:
 
 ![](<.gitbook/assets/image (154).png>)
 
+## Angled
+
+For the new Angled modeling feature see: [https://community.carbide3d.com/t/create-856-posted-to-beta/106220/79](https://community.carbide3d.com/t/create-856-posted-to-beta/106220/79)
+
+## Cylinder
+
+The new Cylinder modeling:
+
+<figure><img src=".gitbook/assets/image (407).png" alt=""><figcaption></figcaption></figure>
+
+<figure><img src=".gitbook/assets/image (409).png" alt=""><figcaption></figcaption></figure>
+
+allows one to model shapes which in previous versions would have been quite difficult:
+
+<figure><img src=".gitbook/assets/image (410).png" alt=""><figcaption></figcaption></figure>
+
+It is also possible to round off the ends with tangents suitably aligned/placed.
+
+<figure><img src=".gitbook/assets/image (443).png" alt=""><figcaption></figcaption></figure>
+
+## Toolpaths
+
 Once one has a design completely modeled, one used 3D toolpaths to cut things out by selecting geometry to define where the cutting will be limited to, and applying a 3D Roughing and then one or more 3D Finishing toolpaths, usually using ball-nosed endmills in a progression of sizes from large to small.
 
 Once a 3D model has been made, matching 3D toolpaths may be set up. There are two sorts of 3D toolpaths, Roughing:
@@ -127,22 +149,6 @@ Further, it is possible for successive toolpaths to interact with the 3D model a
 <figure><img src=".gitbook/assets/image (401).png" alt=""><figcaption></figcaption></figure>
 
 and for an overview of this new feature see: [https://community.carbide3d.com/t/create-856-posted-to-beta/106220/13](https://community.carbide3d.com/t/create-856-posted-to-beta/106220/13)
-
-## Angled
-
-For the new Angled modeling feature see: [https://community.carbide3d.com/t/create-856-posted-to-beta/106220/79](https://community.carbide3d.com/t/create-856-posted-to-beta/106220/79)
-
-## Cylinder
-
-The new Cylinder modeling:
-
-<figure><img src=".gitbook/assets/image (407).png" alt=""><figcaption></figcaption></figure>
-
-<figure><img src=".gitbook/assets/image (409).png" alt=""><figcaption></figcaption></figure>
-
-allows one to model shapes which in previous versions would have been quite difficult:
-
-<figure><img src=".gitbook/assets/image (410).png" alt=""><figcaption></figcaption></figure>
 
 ## Export PNG
 
