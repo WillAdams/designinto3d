@@ -260,6 +260,8 @@ When selecting geometry in Carbide Create and selecting **Move**, the X and Y co
 
 <figure><img src=".gitbook/assets/image (372).png" alt=""><figcaption></figcaption></figure>
 
+Naturally, objects may be simply selected and moved directly. In Build 884, holding down shift while dragging will constrain movement to horizontal or vertical.
+
 ### Resize
 
 In addition to moving, geometry may also be altered in size. Selections may be scaled symmetrically using the hollow square drag handles at the corners or by using the numeric interface ― midpoints of the selection marquee afford asymmetric scaling by dragging instead (this is a simple way to create an ellipse/oval) and later versions add a checkbox, "Keep Proportions" which makes it possible to scale asymmetrically numerically (note that drag-scaling will snap to the grid and can afford a similar precision):
@@ -398,9 +400,11 @@ Off-path nodes (indicated by small, filled circles) may be dragged to reshape th
 
 <figure><img src=".gitbook/assets/image (405).png" alt=""><figcaption></figcaption></figure>
 
-A further feature is "Check Cutter Access" (also available separately) which allows interactive checking of whether a tool of a particular size will fit inside geometry.
+A further feature is "Check Cutter Access" (also available separately) which allows interactive checking of whether a tool of a particular size will fit inside geometry:
 
-A forum post on this:
+<figure><img src=".gitbook/assets/image (442).png" alt=""><figcaption></figcaption></figure>
+
+A forum post on using Curves in Carbie Create:
 
 {% embed url="https://community.carbide3d.com/t/how-to-draw-curved-lines/86105" %}
 
@@ -421,6 +425,8 @@ which allows one to modify corners to have a specified radius:
 only angles which will admit a portion of a circle of the specified radius will be eligible:
 
 <figure><img src=".gitbook/assets/image (376).png" alt=""><figcaption></figcaption></figure>
+
+c.f., the Fillet All tool.
 
 #### Trim Vectors
 
@@ -448,7 +454,7 @@ will pop up, OK, OK, will then return to the main Design tab.
 
 #### Geometric Interactions
 
-With Boolean Operations and the Trim Vector Tool a number of possible interactions are possible. Given a set of curves, for example a rectangle with a circle superimposed:
+With Boolean Operations and the Trim Vector or Region Builder tools a number of possible interactions are possible. Given a set of curves, for example a rectangle with a circle superimposed:
 
 ![](<.gitbook/assets/image (86).png>)
 
@@ -558,7 +564,7 @@ There are of course several possible arrangements for multiple pieces of geometr
 * Nesting — each piece of geometry either contains, or is contained by the other piece(s) of geometry
 * No interaction — geometries do not interact in any fashion
 
-Best practice is for geometries to either nest or have no interaction — the other two possibilities have potential interactions and implications which will be discussed in [Toolpaths](toolpaths.md).
+Best practice is for geometries to either nest or have no interaction — the other two possibilities have potential interactions and implications which will be discussed in [Toolpaths](toolpaths.md). Best practice when it is necessary to have such geometry is to use Layers to separate them.
 
 ## Other Features
 
@@ -714,6 +720,11 @@ which may then be instantiated in the Toolpath pane using Contour or Cutout tool
 
 When drawing and modeling it is often necessary to place parts relative to the original positioning based on a distance and possibly rotation determined by the dimensions of the parts. Geometry and trigonometry allow the calculation of such positioning, usually in terms of right triangles, or chords for elements based on circles or segments of circles.
 
+Note that to assist with this, or to render the need for calculation moot, there is a Measurement tool as noted above. Often, simply drawing out a design in full will resolve all dimensions and angles:
+
+* [https://community.carbide3d.com/t/oar-holder-project/89832](https://community.carbide3d.com/t/oar-holder-project/89832)
+* [https://community.carbide3d.com/t/designing-a-closet-shoe-rack-with-manual-tiling/89871](https://community.carbide3d.com/t/designing-a-closet-shoe-rack-with-manual-tiling/89871)
+
 There are of course several different sorts of triangles depending on the specifics of their angles and the length of their sides.
 
 By length:
@@ -778,13 +789,14 @@ Websites for this sort of thing:
 Beyond just drawing, vector drawing and CAD/CAM programs may have many additional features which go beyond just manipulating geometry or other elements. Many are adjuncts to Toolpaths but are mentioned here since there is often an element of geometrical editing which they address. They are divided between bundled and being only available in the Pro version. A few which Carbide Create has include (it is possible that additional feature(s) may be in betas which are still in testing):
 
 * Check Cutter Access — interactively demonstrates if a specified diameter of tool will fit within the current selection (note that this is also available when Node Editing as noted above)
-* Image Tracing — rather than manually re-draw a pixel image: [https://community.carbide3d.com/t/carbide-create-re-drawing/15811](https://community.carbide3d.com/t/carbide-create-re-drawing/15811) it is possible to import a pixel image and auto-trace it: [https://community.carbide3d.com/t/carbide-create-image-tracing/31208](https://community.carbide3d.com/t/carbide-create-image-tracing/31208) (note that tracing is inherently black and white, on/off, and that it may be necessary to adjust the Threshold setting and trace multiple times in order to capture all details of an image, see: [https://community.carbide3d.com/t/how-to-use-multiple-image-traces-to-capture-all-details-in-an-image/65714](https://community.carbide3d.com/t/how-to-use-multiple-image-traces-to-capture-all-details-in-an-image/65714)).
+* Image Tracing — rather than manually re-draw a pixel image: [https://community.carbide3d.com/t/carbide-create-re-drawing/15811](https://community.carbide3d.com/t/carbide-create-re-drawing/15811) it is possible to import a pixel image and auto-trace it: [https://community.carbide3d.com/t/carbide-create-image-tracing/31208](https://community.carbide3d.com/t/carbide-create-image-tracing/31208) (note that tracing is inherently black and white, on/off, and that it may be necessary to adjust the Threshold setting and trace multiple times in order to capture all details of an image, see: [https://community.carbide3d.com/t/how-to-use-multiple-image-traces-to-capture-all-details-in-an-image/65714](https://community.carbide3d.com/t/how-to-use-multiple-image-traces-to-capture-all-details-in-an-image/65714)). A further consideration is that at this time, only outline tracing is offered, so a line drawing will result in doubled-up (inside and outside) geometry — deleting one and offsetting a suitable distance is an expedient way to address this.
 
 <figure><img src=".gitbook/assets/image (162).png" alt=""><figcaption></figcaption></figure>
 
 * Inlay — originally made available at [https://community.carbide3d.com/t/inlay-mode-for-carbide-create/59115](https://community.carbide3d.com/t/inlay-mode-for-carbide-create/59115) since then, a new inlay mode has become standard: [https://community.carbide3d.com/t/inlay-update-in-carbide-create/78451](https://community.carbide3d.com/t/inlay-update-in-carbide-create/78451)
 * Post Processor — this is a concept specific to CAM tools. G-code is available in many dialects, so an application will use a post-processor to adapt the specifics of the G-code to match the dialect used by the firmware in a specific machine. Carbide Create affords four post-processors: Basic G-code — this should be simple enough to work in pretty much any machine, Grbl — this is the firmware used by Carbide 3D machines (and many others) and should work in any machine which uses that G-code interpreter (note that Grbl uses LinuxCNC as a reference implementation, which in turn uses Mach 3, which is a de facto industry standard, so this should work for a wide variety of machines), and Carbide 3D Nomad/Shapeoko — these post-processors support Carbide 3D machines, and all of the possible accessories, including the BitRunner or VFD spindle (affording tool on/off and possibly speed control), or the BitSetter (which allows for measurement of tool length offset and tool changes). Note that there is an option for programming custom post-processors: [https://carbide3d.com/hub/faq/create-pro-custom-post-processor/](https://carbide3d.com/hub/faq/create-pro-custom-post-processor/)
-* STL Import — this is a feature in Pro, which allows importing an STL centered on the geometry which is selected when it is imported: [https://community.carbide3d.com/t/instructions-on-how-to-3d-carve-using-cc-v7-pro/48906/12](https://community.carbide3d.com/t/instructions-on-how-to-3d-carve-using-cc-v7-pro/48906/12)
+* 3D file format (e.g., STL or OBJ) Import — this is a feature in Pro, which allows importing an STL centered on the geometry which is selected when it is imported: [https://community.carbide3d.com/t/instructions-on-how-to-3d-carve-using-cc-v7-pro/48906/12](https://community.carbide3d.com/t/instructions-on-how-to-3d-carve-using-cc-v7-pro/48906/12)
+* Create Outline Vectors — in Carbide Create Pro, it is possible to right-click a 3D component in the 3D Model view so as to trace it at a specified vertical elevation. This affords using such outlines (or offsets from them) to delimit toolpaths in relation to 3D structures.
 * Tiling — another Pro feature: [https://community.carbide3d.com/t/toolpath-tiling-in-carbide-create-pro/59334](https://community.carbide3d.com/t/toolpath-tiling-in-carbide-create-pro/59334) this may be done manually as noted at: [https://community.carbide3d.com/t/tiling-questions-issues/14352/5](https://community.carbide3d.com/t/tiling-questions-issues/14352/5)
 * Toolpath Volume — another Pro feature, this allows one to know in advance how much epoxy will be needed to fill a given toolpath: [https://community.carbide3d.com/t/carbide-create-beta-760/68493/23](https://community.carbide3d.com/t/carbide-create-beta-760/68493/23)
 * Nesting — another Pro feature, this automates arranging multiple objects as efficiently as possible, using the minimum area of stock material
